@@ -178,6 +178,43 @@
     letter-spacing:0.02em;
   }
 
+  .bank-details{
+    text-align:left;
+    max-width:380px;
+    margin:0 auto;
+    border-top:1px solid var(--sage-light);
+    padding-top:28px;
+  }
+
+  .bank-row{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    padding:14px 0;
+    border-bottom:1px solid var(--sage-light);
+  }
+
+  .bank-row:last-child{ border-bottom:none; }
+
+  .bank-label{
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--sage);
+  }
+
+  .bank-value{
+    font-size:15px;
+    color:var(--ink);
+  }
+
+  .bank-value.mono{
+    font-family:'Jost', sans-serif;
+    letter-spacing:0.06em;
+    color:var(--deep);
+    font-weight:400;
+  }
+
   /* ---------- footer ---------- */
   footer{
     position:relative;
@@ -262,6 +299,50 @@
       <!-- Replace the href below with your Venmo / Zelle / PayPal / registry link -->
       <a class="btn" href="#" target="_blank" rel="noopener">Send a Gift</a>
       <div class="btn-note">Opens Venmo — @Ava-and-James</div>
+    </div>
+  </section>
+
+  <!-- BANK DETAILS -->
+  <section>
+    <div class="gift-card">
+      <h2>Virement Bancaire</h2>
+      <p>Vous préférez un virement ? Voici notre relevé d'identité bancaire.</p>
+
+      <div class="bank-details">
+        <div class="bank-row">
+          <span class="bank-label">Titulaire du compte</span>
+          <span class="bank-value">
+            Mlle Julie Lemoine<br>
+            Jaktgatan 11<br>
+            SE-115 45 Stockholm<br>
+            Suède
+          </span>
+        </div>
+
+        <div class="bank-row">
+          <span class="bank-label">Domiciliation</span>
+          <span class="bank-value">
+            Rueil Ville GF (05118)<br>
+            150 Avenue Paul Doumer<br>
+            92500 Rueil Malmaison
+          </span>
+        </div>
+
+        <div class="bank-row">
+          <span class="bank-label">BIC</span>
+          <span class="bank-value mono">CRLYFRPP</span>
+        </div>
+
+        <div class="bank-row">
+          <span class="bank-label">IBAN</span>
+          <span class="bank-value mono">FR24 3000 2090 3800 0000 0022 C84</span>
+        </div>
+
+        <div class="bank-row">
+          <span class="bank-label">RIB — Banque / Indicatif / N° Compte / Clé</span>
+          <span class="bank-value mono">30002 &nbsp; 09038 &nbsp; 0000000022C &nbsp; 84</span>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -1,11 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You — Julie & Taras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F7F5EF;
+    --deep:#3F4F42;
+    --sage:#8FA692;
+    --sage-light:#C7D1C5;
+    --brass:#B8935A;
+    --ink:#2E332F;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--sage-light); color:var(--deep); }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:600px;
+    margin:0 auto;
+    padding:0 32px;
+    position:relative;
+  }
+
+  /* ---------- decorative eucalyptus branch (reused svg) ---------- */
+  .branch{
+    position:absolute;
+    pointer-events:none;
+    stroke:var(--sage);
+    fill:none;
+    stroke-width:1.4;
+    stroke-linecap:round;
+    opacity:0.55;
+  }
+  .branch .leaf{ fill:var(--sage); opacity:0.28; stroke:none; }
+  .branch.small{ opacity:0.4; }
+
+  .branch-topleft{ top:-18px; left:-40px; width:220px; height:260px; transform:rotate(-8deg); }
+  .branch-bottomright{ bottom:-30px; right:-40px; width:220px; height:260px; transform:rotate(174deg); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:120px 32px 90px;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-size:12px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin-bottom:22px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:400;
+    font-size:clamp(48px, 9vw, 76px);
+    color:var(--deep);
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+
+  .names{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(20px, 4vw, 26px);
+    color:var(--ink);
+    margin-top:22px;
+    letter-spacing:0.01em;
+  }
+
+  .date{
+    margin-top:10px;
+    font-size:13px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#7C8A7E;
+  }
+
+  /* ---------- divider sprig ---------- */
+  .sprig{
+    display:flex;
+    justify-content:center;
+    margin:64px 0;
+    opacity:0.7;
+  }
+
+  /* ---------- sections ---------- */
+  section{
+    position:relative;
+    padding:8px 0 64px;
+    text-align:center;
+  }
+
+  .note{
+    font-size:17px;
+    font-weight:300;
+    color:var(--ink);
+    max-width:460px;
+    margin:0 auto;
+  }
+
+  .note strong{
+    font-weight:500;
+    color:var(--deep);
+  }
+
+  .gift-card{
+    position:relative;
+    margin-top:12px;
+    padding:56px 40px;
+    border:1px solid var(--sage-light);
+    border-radius:2px;
+    background:linear-gradient(180deg, rgba(143,166,146,0.06), rgba(143,166,146,0));
+  }
+
+  .gift-card h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:28px;
+    color:var(--deep);
+    margin-bottom:16px;
+  }
+
+  .gift-card p{
+    font-size:15px;
+    color:#565F58;
+    max-width:380px;
+    margin:0 auto 30px;
+  }
+
+  .btn{
+    display:inline-block;
+    padding:15px 38px;
+    background:var(--deep);
+    color:var(--ivory);
+    text-decoration:none;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    border-radius:2px;
+    transition:background 0.25s ease, transform 0.25s ease;
+  }
+
+  .btn:hover{ background:#334136; transform:translateY(-1px); }
+  .btn:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
+
+  .btn-note{
+    margin-top:18px;
+    font-size:12px;
+    color:#8A948B;
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    position:relative;
+    text-align:center;
+    padding:70px 32px 120px;
+  }
+
+  .signoff{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:20px;
+    color:var(--deep);
+  }
+
+  .initials{
+    margin-top:14px;
+    font-size:12px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--sage);
+  }
+
+  @media (max-width:480px){
+    .hero{ padding:90px 24px 70px; }
+    .branch-topleft, .branch-bottomright{ width:150px; height:180px; }
+    .gift-card{ padding:44px 26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
 </head>
 <body>
-  <h1>Hello World</h1>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <svg class="branch branch-topleft" viewBox="0 0 220 260" aria-hidden="true">
+      <path d="M10 250 C 40 190, 30 130, 60 70 C 75 40, 90 20, 110 5"/>
+      <ellipse class="leaf" cx="55" cy="95" rx="16" ry="9" transform="rotate(-40 55 95)"/>
+      <ellipse class="leaf" cx="78" cy="60" rx="15" ry="8" transform="rotate(-20 78 60)"/>
+      <ellipse class="leaf" cx="40" cy="140" rx="17" ry="9" transform="rotate(-55 40 140)"/>
+      <ellipse class="leaf" cx="30" cy="190" rx="15" ry="8" transform="rotate(-65 30 190)"/>
+      <ellipse class="leaf" cx="95" cy="30" rx="13" ry="7" transform="rotate(-10 95 30)"/>
+    </svg>
+
+    <div class="eyebrow">Thank You</div>
+    <h1>With&nbsp;Love</h1>
+    <div class="names">Ava&nbsp; &amp; &nbsp;James</div>
+    <div class="date">June 14, 2026 · Sonoma, California</div>
+  </div>
+
+  <!-- SPRIG DIVIDER -->
+  <div class="sprig">
+    <svg width="120" height="28" viewBox="0 0 120 28" aria-hidden="true" class="branch small" style="position:static;">
+      <path d="M2 14 C 30 4, 90 4, 118 14"/>
+      <ellipse class="leaf" cx="30" cy="9" rx="9" ry="5" transform="rotate(-20 30 9)"/>
+      <ellipse class="leaf" cx="60" cy="6" rx="9" ry="5"/>
+      <ellipse class="leaf" cx="90" cy="9" rx="9" ry="5" transform="rotate(20 90 9)"/>
+    </svg>
+  </div>
+
+  <!-- NOTE -->
+  <section>
+    <p class="note">
+      Having you with us to celebrate the start of our life together meant more than
+      we can put into words. <strong>Your presence was the gift</strong> — but if you'd
+      like to help us on our way, we'd be so grateful.
+    </p>
+  </section>
+
+  <!-- GIFT -->
+  <section>
+    <div class="gift-card">
+      <h2>Honeymoon Fund</h2>
+      <p>
+        We're saving for two weeks in Portugal. Any contribution, big or small,
+        helps us get there — and we'll be thinking of you the whole trip.
+      </p>
+      <!-- Replace the href below with your Venmo / Zelle / PayPal / registry link -->
+      <a class="btn" href="#" target="_blank" rel="noopener">Send a Gift</a>
+      <div class="btn-note">Opens Venmo — @Ava-and-James</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <svg class="branch branch-bottomright" viewBox="0 0 220 260" aria-hidden="true">
+      <path d="M10 250 C 40 190, 30 130, 60 70 C 75 40, 90 20, 110 5"/>
+      <ellipse class="leaf" cx="55" cy="95" rx="16" ry="9" transform="rotate(-40 55 95)"/>
+      <ellipse class="leaf" cx="78" cy="60" rx="15" ry="8" transform="rotate(-20 78 60)"/>
+      <ellipse class="leaf" cx="40" cy="140" rx="17" ry="9" transform="rotate(-55 40 140)"/>
+      <ellipse class="leaf" cx="30" cy="190" rx="15" ry="8" transform="rotate(-65 30 190)"/>
+      <ellipse class="leaf" cx="95" cy="30" rx="13" ry="7" transform="rotate(-10 95 30)"/>
+    </svg>
+    <div class="signoff">With so much love,</div>
+    <div class="initials"> J U R A S </div>
+  </footer>
+
+</div>
+
 </body>
 </html>
+
+
+

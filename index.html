@@ -107,7 +107,7 @@
   .sprig{
     display:flex;
     justify-content:center;
-    margin:64px 0;
+    margin:24px 0;
     opacity:0.7;
   }
 
@@ -215,6 +215,35 @@
     font-weight:400;
   }
 
+  .country-buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+
+  .btn-outline{
+    display:inline-block;
+    padding:15px 30px;
+    background:transparent;
+    color:var(--deep);
+    border:1px solid var(--deep);
+    font-family:inherit;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  .btn-outline:hover{ background:var(--deep); color:var(--ivory); transform:translateY(-1px); }
+  .btn-outline:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
+  .btn-outline.active{ background:var(--deep); color:var(--ivory); }
+
+  .country-box{ display:none; }
+  .country-box.visible{ display:block; }
+
   .swish-qr{
     display:block;
     width:100%;
@@ -312,8 +341,17 @@
     </div>
   </section>
 
-  <!-- BANK DETAILS -->
+  <!-- COUNTRY SELECT -->
   <section>
+    <div class="country-buttons">
+      <button class="btn-outline" data-target="box-rib">France</button>
+      <button class="btn-outline" data-target="box-swish">Sweden</button>
+      <button class="btn-outline" data-target="box-wise">Other</button>
+    </div>
+  </section>
+
+  <!-- BANK DETAILS -->
+  <section id="box-rib" class="country-box">
     <div class="gift-card">
       <h2>France - RIB</h2>
 
@@ -342,7 +380,7 @@
   </section>
 
   <!-- SWISH DETAILS -->
-  <section>
+  <section id="box-swish" class="country-box">
     <div class="gift-card">
       <h2>Sweden - Swish</h2>
 
@@ -358,7 +396,7 @@
   </section>
 
   <!-- TRANSFERWISE DETAILS -->
-  <section>
+  <section id="box-wise" class="country-box">
     <div class="gift-card">
       <h2>Otherwise - TransferWise</h2>
 
@@ -406,6 +444,27 @@
   </footer>
 
 </div>
+
+<script>
+  document.querySelectorAll('.btn-outline').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = btn.dataset.target;
+      var isActive = btn.classList.contains('active');
+
+      document.querySelectorAll('.country-box').forEach(function(box){
+        box.classList.remove('visible');
+      });
+      document.querySelectorAll('.btn-outline').forEach(function(b){
+        b.classList.remove('active');
+      });
+
+      if(!isActive){
+        document.getElementById(target).classList.add('visible');
+        btn.classList.add('active');
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
